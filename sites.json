@@ -1,0 +1,215 @@
+{
+  "revision": 1,
+  "_help": "do: click | fill | phone | select | choose | js. Hədəf: sel (CSS), role+name, label və ya text. Dəyərlər: {phone9} {prefix} {prefix0} {number7} {asan_id} və saytın extra açarları. submit:true - 'Daxil ol' düyməsi. unless: bu element görünürsə addım buraxılır. optional: tapılmasa keç.",
+  "sites": [
+    {
+      "id": "etaxes", "name": "e-taxes", "group": "Dövlət",
+      "url": "https://new.e-taxes.gov.az/eportal/login/asan",
+      "steps": [
+        {"do": "phone", "sel": "#phone"},
+        {"do": "fill", "sel": "#userId", "value": "{asan_id}", "watch": true},
+        {"do": "click", "sel": "#loginPageSignInButton", "submit": true}
+      ]
+    },
+    {
+      "id": "mygov", "name": "mygov ID", "group": "Dövlət",
+      "url": "https://mygovid.gov.az/auth/with-asan-login",
+      "steps": [
+        {"do": "select", "sel": "select[name=prefix]", "value": "{prefix}"},
+        {"do": "phone", "sel": "input[name=phoneNum]", "formats": ["{number7}"]},
+        {"do": "fill", "sel": "input[name=pin]", "value": "{asan_id}", "watch": true},
+        {"do": "click", "sel": "app-asan-login .submit-button", "submit": true}
+      ]
+    },
+    {
+      "id": "abb", "name": "ABB", "group": "Bank",
+      "url": "https://cb.abb-bank.az/login/az",
+      "steps": [
+        {"do": "phone", "sel": "#phoneNumber"},
+        {"do": "fill", "sel": "#asanId", "value": "{asan_id}", "watch": true},
+        {"do": "click", "sel": "#asan-imza-login-button", "submit": true}
+      ]
+    },
+    {
+      "id": "birbank", "name": "Birbank Biznes", "group": "Bank",
+      "url": "https://my.birbank.business/login",
+      "steps": [
+        {"do": "click", "role": "tab", "name": "ASAN İmza", "optional": true},
+        {"do": "phone", "label": "ASAN İmza mobil nömrəsi"},
+        {"do": "fill", "label": "ASAN İmza User ID", "value": "{asan_id}", "watch": true},
+        {"do": "click", "sel": "form button[type=submit]", "submit": true}
+      ]
+    },
+    {
+      "id": "unibank", "name": "Unibank", "group": "Bank",
+      "url": "https://business.unibank.az/login?type=asan",
+      "steps": [
+        {"do": "phone", "sel": "#asan-phone-input", "formats": ["{phone9}", "994{phone9}"]},
+        {"do": "fill", "sel": "#asan-asan-id-input", "value": "{asan_id}", "watch": true},
+        {"do": "click", "sel": "button.ods-button_primary", "submit": true}
+      ]
+    },
+    {
+      "id": "yelo", "name": "Yelo", "group": "Bank",
+      "url": "https://yelo.business/az/login",
+      "steps": [
+        {"do": "click", "role": "tab", "name": "Asan İmza", "optional": true},
+        {"do": "phone", "sel": "input[name=asan_imza_phone]"},
+        {"do": "fill", "sel": "input[name=asan_imza_id]", "value": "{asan_id}", "watch": true},
+        {"do": "click", "sel": "form:has(input[name=asan_imza_id]) button[type=submit]", "submit": true}
+      ]
+    },
+    {
+      "id": "turan", "name": "Turan", "group": "Bank",
+      "url": "https://online.turanbank.az/login/juridical/asan/",
+      "steps": [
+        {"do": "phone", "sel": "form.header-sign-section-container-form input >> nth=0"},
+        {"do": "fill", "sel": "input[placeholder='Asan istifadəçi İD-si']", "value": "{asan_id}", "watch": true},
+        {"do": "click", "sel": "button.header-sign-section-container-form-button", "submit": true}
+      ]
+    },
+    {
+      "id": "expressbank", "name": "Expressbank", "group": "Bank",
+      "url": "https://cb.expressbank.az/auth/login",
+      "steps": [
+        {"do": "click", "role": "tab", "name": "Asan İmza", "optional": true},
+        {"do": "phone", "sel": "form:has(#userId) input:not(#userId) >> nth=0"},
+        {"do": "fill", "sel": "#userId", "value": "{asan_id}", "watch": true},
+        {"do": "click", "sel": "form:has(#userId) button[type=submit]", "submit": true}
+      ]
+    },
+    {
+      "id": "afb", "name": "AFB", "group": "Bank",
+      "url": "https://business.afb.az/login",
+      "steps": [
+        {"do": "click", "role": "tab", "name": "Asan İmza", "optional": true},
+        {"do": "phone", "sel": "form#asan input[placeholder='XX XXX XX XX']"},
+        {"do": "fill", "sel": "#asan_ID", "value": "{asan_id}", "watch": true},
+        {"do": "click", "sel": "form#asan button.ant-btn-primary", "submit": true}
+      ]
+    },
+    {
+      "id": "respublika", "name": "Bank Respublika", "group": "Bank",
+      "url": "https://iofis.bankrespublika.az/login",
+      "steps": [
+        {"do": "click", "role": "tab", "name": "Asan İmza", "optional": true},
+        {"do": "phone", "sel": "form#asan input[name=phoneNumber]"},
+        {"do": "fill", "sel": "form#asan input[name=userId]", "value": "{asan_id}", "watch": true},
+        {"do": "click", "sel": "#asanBtn", "submit": true}
+      ]
+    },
+    {
+      "id": "avrasiya", "name": "BankAvrasiya", "group": "Bank",
+      "url": "https://online.bankavrasiya.az/login",
+      "steps": [
+        {"do": "click", "role": "tab", "name": "Asan İmza", "optional": true},
+        {"do": "phone", "sel": "form#asan input[name=phoneNumber]"},
+        {"do": "fill", "sel": "form#asan input[name=userId]", "value": "{asan_id}", "watch": true},
+        {"do": "click", "sel": "#asanBtn", "submit": true}
+      ]
+    },
+    {
+      "id": "rabita", "name": "Rabitəbank", "group": "Bank",
+      "url": "https://ib.rabitabank.com/InterBank/#/",
+      "steps": [
+        {"do": "click", "text": "ASAN İmza vasitəsilə", "unless": "#asanId"},
+        {"do": "choose", "sel": ".asan-tab .phone-codes-list .rb-dropdown-input", "options": ".asan-tab .phone-codes-list", "value": "{prefix}"},
+        {"do": "phone", "sel": ".asan-tab .rb-input input", "formats": ["{number7}"]},
+        {"do": "fill", "sel": "#asanId", "value": "{asan_id}", "watch": true},
+        {"do": "click", "sel": "button.custom-button:has-text('Giriş')", "submit": true}
+      ]
+    },
+    {
+      "id": "atb", "name": "AzərTürk", "group": "Bank",
+      "url": "https://business.atb.az/corporate/login",
+      "steps": [
+        {"do": "click", "text": "ASAN İMZA", "unless": "input[autocomplete='asan-imza-login user-id']"},
+        {"do": "phone", "sel": "input[autocomplete='asan-imza-login phone-number']", "formats": ["{phone9}", "{prefix0}{number7}"]},
+        {"do": "fill", "sel": "input[autocomplete='asan-imza-login user-id']", "value": "{asan_id}", "watch": true},
+        {"do": "click", "sel": "#asan-imza-login .dx-button", "submit": true}
+      ]
+    },
+    {
+      "id": "xalq", "name": "XalqOnline", "group": "Bank",
+      "url": "https://xalqonline.az/az/auth/login",
+      "steps": [
+        {"do": "phone", "sel": "input[formcontrolname=PHONE_NUMBER]"},
+        {"do": "fill", "sel": "input[formcontrolname=IDENTIFIER]", "value": "{asan_id}", "watch": true},
+        {"do": "click", "sel": "button.uis-button", "submit": true}
+      ]
+    },
+    {
+      "id": "bankofbaku", "name": "Bank of Baku", "group": "Bank",
+      "url": "https://www.e-bankofbaku.com/InterBankNew/login?lang=az",
+      "extra": [{"key": "customer_code", "label": "Müştəri kodu"}],
+      "steps": [
+        {"do": "click", "sel": "[data-target-tab='easy-signature']", "unless": "#easy-signature-id"},
+        {"do": "fill", "sel": "#easy-client-code", "value": "{customer_code}"},
+        {"do": "phone", "sel": "#tel"},
+        {"do": "fill", "sel": "#easy-signature-id", "value": "{asan_id}", "watch": true},
+        {"do": "click", "sel": "form[data-tab='easy-signature'] button", "submit": true}
+      ]
+    },
+    {
+      "id": "asb", "name": "ASB", "group": "Bank",
+      "url": "https://internet.asb.az/CustomLogin/Retail.aspx?sID=-1",
+      "extra": [{"key": "username", "label": "İstifadəçi adı"}],
+      "steps": [
+        {"do": "click", "sel": "#login-type-card", "unless": "#login_id_asan"},
+        {"do": "fill", "sel": "#login_kullaniciadi_asan", "value": "{username}"},
+        {"do": "fill", "sel": "#TextboxCountryCodeAsan", "value": "994"},
+        {"do": "phone", "sel": "#TextboxGSMNumberAsan"},
+        {"do": "fill", "sel": "#login_id_asan", "value": "{asan_id}", "watch": true},
+        {"do": "js", "value": "() => { try { window.MP && MP.close(); } catch (e) {} }"},
+        {"do": "click", "sel": "#ButtonLoginAsan", "submit": true}
+      ]
+    },
+    {
+      "id": "myaccess", "name": "myAccess", "group": "Bank",
+      "url": "https://myaccess.az/login",
+      "steps": [
+        {"do": "click", "sel": "a.login_toggle", "unless": "form.ai-form input[name=userid]"},
+        {"do": "click", "sel": "a[data-tab=asan]"},
+        {"do": "phone", "sel": "form.ai-form input[name=phone]", "formats": ["{phone9}", "994{phone9}"]},
+        {"do": "fill", "sel": "form.ai-form input[name=userid]", "value": "{asan_id}", "watch": true},
+        {"do": "click", "sel": "form.ai-form button[type=submit]", "submit": true}
+      ]
+    },
+    {
+      "id": "yapikredi", "name": "Yapı Kredi", "group": "Bank",
+      "url": "https://intbank.yapikredi.com.az/WebApplication.UI/Default.aspx?CustomerType=Corporate",
+      "frame": "#iframe2",
+      "extra": [{"key": "customer_code", "label": "Şirkət nömrəsi"}],
+      "steps": [
+        {"do": "click", "sel": "#ctl00_ContentHeaderPlaceHolder_LoginWithAsanButton", "unless": "#ctl00_MainContentPlaceHolder_AsanIDTextBox"},
+        {"do": "fill", "sel": "#CorporateIDTextBox", "value": "{customer_code}"},
+        {"do": "phone", "sel": "#ctl00_MainContentPlaceHolder_AsanMobileNumberTextBox"},
+        {"do": "fill", "sel": "#ctl00_MainContentPlaceHolder_AsanIDTextBox", "value": "{asan_id}", "watch": true},
+        {"do": "click", "sel": "#ctl00_MainContentPlaceHolder_LoginButton", "submit": true}
+      ]
+    },
+    {
+      "id": "ziraat", "name": "Ziraat", "group": "Bank",
+      "url": "https://online.ziraatbank.az/WebApplication.UI/Default.aspx?CustomerType=Corporate",
+      "frame": "#iframe2",
+      "extra": [{"key": "customer_code", "label": "Şirkət müştəri nömrəsi"}],
+      "steps": [
+        {"do": "click", "sel": "#ctl00_MainContentPlaceHolder_LoginWithAsanButton", "unless": "#MobileNumberTextBox"},
+        {"do": "fill", "sel": "#CorporateIDTextBox", "value": "{customer_code}"},
+        {"do": "phone", "sel": "#MobileNumberTextBox"},
+        {"do": "fill", "sel": "#ctl00_MainContentPlaceHolder_AsanIDTextBox", "value": "{asan_id}", "watch": true},
+        {"do": "click", "sel": "#ctl00_MainContentPlaceHolder_LoginButton", "submit": true}
+      ]
+    },
+    {
+      "id": "pasha", "name": "PAŞA Bank", "group": "Bank",
+      "url": "https://pashabank.digital/login#/asan-login",
+      "steps": [
+        {"do": "click", "sel": "label[data-test-id=asan-login-tab]", "unless": "input[data-test-id=userId]"},
+        {"do": "phone", "sel": "input[data-test-id=phoneNumber]", "formats": ["{phone9}", "994{phone9}", "0{phone9}"]},
+        {"do": "fill", "sel": "input[data-test-id=userId]", "value": "{asan_id}", "watch": true},
+        {"do": "click", "sel": "button[form=asan-login-form][type=submit]", "submit": true}
+      ]
+    }
+  ]
+}
