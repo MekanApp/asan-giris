@@ -1,0 +1,44 @@
+name: AsanGiris .exe
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Asılılıqlar
+        run: pip install -r requirements.txt
+
+      - name: Versiya və repo məlumatı
+        shell: bash
+        run: |
+          VER="${GITHUB_REF_NAME#v}"
+          if [ "$GITHUB_REF_TYPE" != "tag" ]; then VER="0.0.0"; fi
+          printf 'VERSION = "%s"\nREPO = "%s"\n' "$VER" "$GITHUB_REPOSITORY" > app/build_info.py
+          cat app/build_info.py
+
+      - name: .exe yığımı
+        run: pyinstaller --noconfirm --onefile --windowed --name AsanGiris --collect-all playwright --add-data "sites.json;." main.py
+
+      - name: Buraxılışa əlavə et
+        if: github.event_name == 'release'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/AsanGiris.exe
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AsanGiris
+          path: dist/AsanGiris.exe
